@@ -1,3 +1,12 @@
+-- Completion Configuration
+-- nvim-cmp: Auto-completion engine with LSP integration
+-- LuaSnip: Snippet engine with friendly-snippets collection
+-- Keybindings:
+-- Ctrl-Space: Trigger completion manually
+-- Enter: Accept completion
+-- Ctrl-e: Close completion menu
+-- Ctrl-b/f: Scroll documentation
+
 return {
     {
         "hrsh7th/cmp-nvim-lsp",

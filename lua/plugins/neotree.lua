@@ -1,3 +1,8 @@
+-- Neo-tree Configuration
+-- File explorer sidebar with git integration
+-- Shows dotfiles and gitignored files by default
+-- Keybinding: Ctrl-n to toggle file tree
+
 return {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
@@ -16,19 +21,12 @@ return {
                     hide_gitignored = false,
                 },
             },
-            event_handlers = {
-
-                {
-                    event = "file_open_requested",
-                    handler = function()
-                        -- auto close
-                        -- vimc.cmd("Neotree close")
-                        -- OR
-                        require("neo-tree.command").execute({ action = "close" })
-                    end,
-                },
-            },
         })
+
+        -- Custom highlight colors for better visibility on transparent background
+        vim.api.nvim_set_hl(0, "NeoTreeDimText", { fg = "#7b8496" })  -- Dim text (grey from cyberdream)
+        vim.api.nvim_set_hl(0, "NeoTreeDotfile", { fg = "#5ea1ff" })  -- Dotfiles in blue
+        vim.api.nvim_set_hl(0, "NeoTreeGitIgnored", { fg = "#bd5eff" })  -- Git ignored in purple
 
         vim.keymap.set("n", "<C-n>", ":Neotree filesystem reveal left<CR>")
     end,
